@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 TubeMagic — Generate Viral YouTube Scripts in SECONDS (Before Your Competitors Do)</title>
+<style>
+  @import url('https://fonts.bunny.net/css2=inter:wght@400;500;600;700;800;900&display=swap');
+
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+  :root{
+    --bg-dark:#0a0a0f;
+    --bg-card:#12121a;
+    --bg-card2:#1a1a26;
+    --accent:#00e676;
+    --accent2:#00c853;
+    --accent-glow:rgba(0,230,118,.25);
+    --red:#ff1744;
+    --orange:#ff6d00;
+    --white:#f0f0f0;
+    --gray:#a0a0b0;
+    --yellow:#ffd600;
+  }
+
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg-dark);
+    color:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+  .text-accent{color:var(--accent)}
+  .text-red{color:var(--red)}
+  .text-yellow{color:var(--yellow)}
+  .text-gray{color:var(--gray)}
+  .bold{font-weight:700}
+  .uppercase{text-transform:uppercase}
+
+  .btn-cta{
+    display:inline-block;
+    padding:18px 48px;
+    font-size:1.25rem;
+    font-weight:800;
+    color:#0a0a0f;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    border:none;
+    border-radius:60px;
+    cursor:pointer;
+    text-decoration:none;
+    text-align:center;
+    transition:all .3s ease;
+    box-shadow:0 0 30px var(--accent-glow),0 8px 30px rgba(0,0,0,.5);
+    position:relative;
+    overflow:hidden;
+  }
+  .btn-cta::after{
+    content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+    background:linear-gradient(transparent,rgba(255,255,255,.15),transparent);
+    transform:rotate(45deg);animation:btnShine 3s infinite;
+  }
+  @keyframes btnShine{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+  .btn-cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 50px var(--accent-glow),0 12px 40px rgba(0,0,0,.6)}
+  .btn-cta-sm{padding:14px 36px;font-size:1.1rem}
+  .btn-pulse{animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 30px var(--accent-glow)}50%{box-shadow:0 0 60px var(--accent-glow),0 0 90px rgba(0,230,118,.15)}}
+
+  .countdown-bar{
+    background:linear-gradient(90deg,var(--red),var(--orange));
+    padding:14px 0;text-align:center;position:sticky;top:0;z-index:100;
+    font-weight:700;font-size:1rem;letter-spacing:.5px;
+  }
+  .countdown-bar .timer{
+    display:inline-flex;gap:8px;margin-left:10px;
+  }
+  .countdown-bar .timer span{
+    background:rgba(0,0,0,.35);padding:4px 10px;border-radius:6px;font-variant-numeric:tabular-nums;min-width:32px;display:inline-block;
+  }
+
+  .hero{
+    padding:80px 0 60px;text-align:center;
+    background:radial-gradient(ellipse at 50% 0%,rgba(0,230,118,.08) 0%,transparent 70%);
+  }
+  .hero .badge{
+    display:inline-block;
+    background:rgba(255,23,68,.15);border:1px solid var(--red);
+    color:var(--red);padding:6px 20px;border-radius:50px;font-size:.85rem;font-weight:700;
+    margin-bottom:24px;letter-spacing:1px;text-transform:uppercase;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;line-height:1.12;
+    margin-bottom:20px;max-width:900px;margin-left:auto;margin-right:auto;
+  }
+  .hero h1 .highlight{
+    background:linear-gradient(135deg,var(--accent),var(--yellow));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero .sub{
+    font-size:clamp(1.05rem,2.5vw,1.4rem);color:var(--gray);max-width:720px;margin:0 auto 36px;line-height:1.7;
+  }
+  .hero-stats{
+    display:flex;justify-content:center;gap:40px;margin-top:40px;flex-wrap:wrap;
+  }
+  .hero-stats .stat{text-align:center}
+  .hero-stats .stat .num{font-size:2rem;font-weight:900;color:var(--accent)}
+  .hero-stats .stat .label{font-size:.85rem;color:var(--gray);margin-top:2px}
+
+  .pain{padding:80px 0;background:var(--bg-card)}
+  .pain h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;text-align:center;margin-bottom:48px}
+  .pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .pain-card{
+    background:var(--bg-card2);border:1px solid rgba(255,255,255,.06);
+    border-radius:16px;padding:32px;transition:all .3s;position:relative;overflow:hidden;
+  }
+  .pain-card::before{
+    content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+    background:var(--red);border-radius:4px;
+  }
+  .pain-card .icon{font-size:2.4rem;margin-bottom:12px}
+  .pain-card h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+  .pain-card p{color:var(--gray);font-size:.95rem;line-height:1.6}
+
+  .features{padding:80px 0}
+  .features h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;text-align:center;margin-bottom:16px}
+  .features .sub{text-align:center;color:var(--gray);max-width:600px;margin:0 auto 48px;font-size:1.05rem}
+  .feat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .feat-card{
+    background:var(--bg-card);border:1px solid rgba(0,230,118,.1);border-radius:16px;
+    padding:32px;transition:all .3s;position:relative;overflow:hidden;
+  }
+  .feat-card:hover{border-color:rgba(0,230,118,.3);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,230,118,.08)}
+  .feat-card .num{
+    position:absolute;top:16px;right:20px;font-size:3.5rem;font-weight:900;
+    color:rgba(255,255,255,.03);line-height:1;
+  }
+  .feat-card .icon{font-size:2rem;margin-bottom:14px}
+  .feat-card h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+  .feat-card p{color:var(--gray);font-size:.95rem;line-height:1.6}
+  .feat-card .tag{
+    display:inline-block;margin-top:12px;background:rgba(0,230,118,.12);
+    color:var(--accent);padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:600;
+  }
+
+  .testimonials{padding:80px 0;background:var(--bg-card)}
+  .testimonials h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;text-align:center;margin-bottom:48px}
+  .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .test-card{
+    background:var(--bg-card2);border:1px solid rgba(255,255,255,.06);
+    border-radius:16px;padding:28px;position:relative;
+  }
+  .test-card .stars{color:var(--yellow);font-size:1.1rem;margin-bottom:12px;letter-spacing:2px}
+  .test-card .quote{font-size:1rem;line-height:1.7;color:var(--gray);margin-bottom:16px;font-style:italic}
+  .test-card .author{display:flex;align-items:center;gap:12px}
+  .test-card .avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#0a0a0f;font-size:1.1rem;
+  }
+  .test-card .name{font-weight:700;font-size:.95rem}
+  .test-card .role{font-size:.8rem;color:var(--gray)}
+  .test-card .verified{color:var(--accent);font-size:.75rem;font-weight:600;margin-top:2px}
+
+  .guarantee{padding:80px 0;text-align:center}
+  .guarantee .badge-wrap{
+    width:140px;height:140px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:inline-flex;align-items:center;justify-content:center;flex-direction:column;
+    margin-bottom:24px;box-shadow:0 0 40px var(--accent-glow);
+  }
+  .guarantee .badge-wrap .days{font-size:2.8rem;font-weight:900;color:#0a0a0f;line-height:1}
+  .guarantee .badge-wrap .text{font-size:.75rem;font-weight:700;color:#0a0a0f;text-transform:uppercase;letter-spacing:1px}
+  .guarantee h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:16px}
+  .guarantee p{color:var(--gray);max-width:600px;margin:0 auto;line-height:1.7}
+
+  .pricing{padding:80px 0;background:var(--bg-card)}
+  .pricing h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;text-align:center;margin-bottom:16px}
+  .pricing .sub{text-align:center;color:var(--gray);margin-bottom:48px;font-size:1.05rem}
+  .price-card{
+    max-width:520px;margin:0 auto;background:var(--bg-card2);
+    border:2px solid var(--accent);border-radius:20px;padding:40px 32px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .price-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--accent),var(--yellow),var(--accent));
+  }
+  .price-card .popular{
+    position:absolute;top:20px;right:-32px;background:var(--red);color:#fff;
+    padding:6px 40px;font-size:.75rem;font-weight:700;transform:rotate(45deg);letter-spacing:1px;
+  }
+  .price-card .plan{font-size:1rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+  .price-card .price{font-size:3.5rem;font-weight:900;margin-bottom:4px}
+  .price-card .price .currency{font-size:1.5rem;vertical-align:top}
+  .price-card .price .period{font-size:1rem;color:var(--gray);font-weight:400}
+  .price-card .original{font-size:1.1rem;color:var(--gray);text-decoration:line-through;margin-bottom:20px}
+  .price-card .savings{
+    display:inline-block;background:rgba(255,23,68,.12);color:var(--red);
+    padding:6px 16px;border-radius:20px;font-size:.85rem;font-weight:700;margin-bottom:24px;
+  }
+  .price-card ul{list-style:none;text-align:left;margin-bottom:32px}
+  .price-card ul li{
+    padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);
+    font-size:.95rem;display:flex;align-items:center;gap:10px;
+  }
+  .price-card ul li::before{content:'✅';font-size:1rem}
+
+  .faq{padding:80px 0}
+  .faq h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;text-align:center;margin-bottom:48px}
+  .faq-list{max-width:700px;margin:0 auto}
+  .faq-item{
+    border:1px solid rgba(255,255,255,.06);border-radius:12px;
+    margin-bottom:12px;overflow:hidden;background:var(--bg-card);
+  }
+  .faq-q{
+    padding:20px 24px;font-weight:700;cursor:pointer;display:flex;
+    justify-content:space-between;align-items:center;transition:background .2s;
+  }
+  .faq-q:hover{background:rgba(255,255,255,.03)}
+  .faq-q .arrow{transition:transform .3s;font-size:1.2rem;color:var(--accent)}
+  .faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;
+    padding:0 24px;color:var(--gray);line-height:1.7;font-size:.95rem;
+  }
+  .faq-item.open .faq-a{max-height:300px;padding:0 24px 20px}
+
+  .final-cta{
+    padding:80px 0;text-align:center;
+    background:radial-gradient(ellipse at 50% 100%,rgba(0,230,118,.1) 0%,transparent 70%);
+  }
+  .final-cta h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin-bottom:16px;line-height:1.2}
+  .final-cta p{color:var(--gray);max-width:600px;margin:0 auto 32px;font-size:1.1rem}
+
+  footer{
+    padding:40px 0;text-align:center;color:var(--gray);font-size:.8rem;
+    border-top:1px solid rgba(255,255,255,.05);
+  }
+  footer a{color:var(--accent);text-decoration:none}
+
+  .fade-up{opacity:0;transform:translateY(30px);transition:all .6s ease}
+  .fade-up.visible{opacity:1;transform:translateY(0)}
+
+  @media(max-width:768px){
+    .hero{padding:60px 0 40px}
+    .hero-stats{gap:24px}
+    .btn-cta{padding:16px 32px;font-size:1.1rem}
+    .price-card{padding:32px 24px}
+    .feat-list,.pain-grid,.test-grid{grid-template-columns:1fr}
+  }
+
+  .scroll-float{
+    position:fixed;bottom:24px;right:24px;z-index:99;
+    background:var(--accent);color:#0a0a0f;font-weight:800;
+    padding:14px 24px;border-radius:50px;font-size:.9rem;
+    box-shadow:0 4px 20px var(--accent-glow);cursor:pointer;
+    text-decoration:none;transition:all .3s;opacity:0;pointer-events:none;
+  }
+  .scroll-float.show{opacity:1;pointer-events:auto}
+  .scroll-float:hover{transform:scale(1.05)}
+
+  .social-bar{
+    background:var(--bg-card2);padding:16px 0;text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.05);
+    font-size:.9rem;color:var(--gray);
+  }
+  .social-bar strong{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<div class="countdown-bar">
+  ⚠️ SPECIAL OFFER EXPIRES IN
+  <div class="timer">
+    <span id="hours">02</span>:
+    <span id="minutes">47</span>:
+    <span id="seconds">33</span>
+  </div>
+  — Then price goes back to $497
+</div>
+
+<div class="social-bar">
+  🔥 <strong id="viewerCount">847</strong> creators are viewing this page right now &nbsp;|&nbsp; <strong>12,340+</strong> scripts generated this week
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge">🔴 Limited-Time Free Access</div>
+    <h1>
+      Stop Wasting <span class="highlight">HOURS Writing Scripts</span><br>
+      Generate Viral YouTube Videos in <span class="highlight">Under 60 Seconds</span>
+    </h1>
+    <p class="sub">
+      TubeMagic's AI writes <strong>high-retention scripts, click-worthy titles, and SEO descriptions</strong> 
+      that get millions of views — while you sleep. Join <strong>50,000+</strong> creators who already quit their day job.
+    </p>
+    <a href="https://tubemagic.com/ds#aff=mohamedghoudi06ea" class="btn-cta btn-pulse">
+      🚀 Get My Free Scripts Now →
+    </a>
+    <p style="margin-top:16px;font-size:.85rem;color:var(--gray)">
+      ✅ No credit card &nbsp; ✅ 30-day money-back guarantee &nbsp; ✅ Instant access
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">50K+</div><div class="label">Active Creators</div></div>
+      <div class="stat"><div class="num">2.1M</div><div class="label">Scripts Generated</div></div>
+      <div class="stat"><div class="num">4.9★</div><div class="label">Average Rating</div></div>
+      <div class="stat"><div class="num">10x</div><div class="label">Faster Workflow</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pain">
+  <div class="container">
+    <h2>Sound Familiar? 😩</h2>
+    <div class="pain-grid">
+      <div class="pain-card fade-up">
+        <div class="icon">😤</div>
+        <h3>You Waste Hours Writing Scripts</h3>
+        <p>Staring at a blank page for 3 hours, only to produce a mediocre script that gets 200 views. TubeMagic writes it for you in seconds.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="icon">📉</div>
+        <h3>Your Videos Get IGNORED by the Algorithm</h3>
+        <p>No matter how hard you try, your videos never blow up. TubeMagic bakes SEO strategy and retention hooks into every script.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="icon">💸</div>
+        <h3>You Can't Afford a $2,000/Month Scriptwriter</h3>
+        <p>Professional scriptwriters charge $100-300 per video. TubeMagic gives you unlimited scripts for a fraction of the cost.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="icon">😰</div>
+        <h3>You're Losing to Competitors Every Day</h3>
+        <p>While you stress, other creators use AI to pump out 3-5 videos per week. They're gaining subscribers. You're getting left behind.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="icon">🧠</div>
+        <h3>Writer's Block Kills Your Channel</h3>
+        <p>TubeMagic never gets tired. Never gets stuck. Never runs out of ideas.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="icon">⏰</div>
+        <h3>You Have No Time</h3>
+        <p>Between work, family, and life — TubeMagic cuts your prep time by 90%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2>This Is Not "Just Another AI Tool"</h2>
+    <p class="sub">Built specifically for <strong>YouTube creators</strong> by creators who went from 0 to millions of subscribers.</p>
+    <div class="feat-list">
+      <div class="feat-card fade-up">
+        <div class="num">01</div>
+        <div class="icon">📝</div>
+        <h3>AI Script Generator That Sounds Human</h3>
+        <p>Full scripts with hooks, body content, and CTAs — optimized for maximum audience retention and watch time.</p>
+        <span class="tag">⚡ 10-Second Generation</span>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="num">02</div>
+        <div class="icon">🎯</div>
+        <h3>Click-Magnet Title Generator</h3>
+        <p>10+ high-CTR title options per video, tested against proven psychological triggers.</p>
+        <span class="tag">📈 Up to 3x CTR Increase</span>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="num">03</div>
+        <div class="icon">🔍</div>
+        <h3>SEO Descriptions & Tags</h3>
+        <p>Keyword-rich descriptions and tags that help your videos rank and get recommended.</p>
+        <span class="tag">🔑 Auto SEO Optimization</span>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="num">04</div>
+        <div class="icon">🎬</div>
+        <h3>Thumbnail Concept Generator</h3>
+        <p>Detailed thumbnail concepts with text overlays and composition ideas that stop the scroll.</p>
+        <span class="tag">🎨 Stop-the-Scroll Designs</span>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="num">05</div>
+        <div class="icon">📊</div>
+        <h3>Trend Intelligence & Niche Research</h3>
+        <p>Discover what's trending in your niche right now. Know exactly what to create next.</p>
+        <span class="tag">🔥 Trend Alerts</span>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="num">06</div>
+        <div class="icon">♾️</div>
+        <h3>Unlimited Scripts — No Caps</h3>
+        <p>Create 1 or 1,000 scripts — it's all included. No per-generation charges.</p>
+        <span class="tag">💎 Unlimited Access</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <a href="https://tubemagic.com/ds#aff=mohamedghoudi06ea" class="btn-cta">✨ Start Generating Scripts Now →</a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <h2>50,000+ Creators Can't Be Wrong</h2>
+    <div class="test-grid">
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I went from 200 views per video to consistently hitting 50K+. The retention hooks are exactly what YouTube's algorithm wants. This changed my life."</p>
+        <div class="author"><div class="avatar">JM</div><div><div class="name">Jake Morrison</div><div class="role">Tech Channel — 285K Subscribers</div><div class="verified">✓ Verified Creator</div></div></div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I used to spend 6-8 hours per script. Now I generate 5 scripts in 10 minutes. My revenue tripled in 60 days."</p>
+        <div class="author"><div class="avatar">SR</div><div><div class="name">Sarah Rodriguez</div><div class="role">Lifestyle Vlogger — 420K Subscribers</div><div class="verified">✓ Verified Creator</div></div></div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"As someone who speaks English as a second language, TubeMagic is a game-changer. My scripts sound native and professional."</p>
+        <div class="author"><div class="avatar">AK</div><div><div class="name">Akira Tanaka</div><div class="role">Finance Channel — 156K Subscribers</div><div class="verified">✓ Verified Creator</div></div></div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"After my FIRST video using a TubeMagic script hit 100K views, I was sold. The title generator alone is worth 10x the price."</p>
+        <div class="author"><div class="avatar">DP</div><div><div class="name">David Park</div><div class="role">Gaming Channel — 890K Subscribers</div><div class="verified">✓ Verified Creator</div></div></div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"TubeMagic paid for itself within the first week. I'm now making $8,000/month from YouTube ads — all with AI scripts."</p>
+        <div class="author"><div class="avatar">ML</div><div><div class="name">Maria Lopez</div><div class="role">Business Channel — 340K Subscribers</div><div class="verified">✓ Verified Creator</div></div></div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I manage 3 faceless channels. TubeMagic lets me produce content for all of them in a fraction of the time. Combined revenue: $12K/month."</p>
+        <div class="author"><div class="avatar">TC</div><div><div class="name">Tom Chen</div><div class="role">Faceless Channel Empire — 1.2M Subs</div><div class="verified">✓ Verified Creator</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guarantee">
+  <div class="container">
+    <div class="badge-wrap">
+      <div class="days">30</div>
+      <div class="text">Day Guarantee</div>
+    </div>
+    <h2>100% Risk-Free — Your Money Back, No Questions Asked</h2>
+    <p>If you don't love it, if it doesn't save you hours every week, if it doesn't help you grow — just ask for a refund. Zero risk. Zero hassle.<br><br><strong style="color:var(--accent)">You either win big or get every penny back.</strong></p>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container">
+    <h2>Choose Your Plan</h2>
+    <p class="sub">Invest in your channel today. Your future self will thank you.</p>
+    <div class="price-card">
+      <div class="popular">BEST VALUE</div>
+      <div class="plan">Lifetime Access</div>
+      <div class="price"><span class="currency">$</span>97<span class="period">/ one-time</span></div>
+      <div class="original">Regular price: $497</div>
+      <div class="savings">🔥 You Save $400 (80% OFF)</div>
+      <ul>
+        <li>Unlimited AI Script Generation</li>
+        <li>Click-Magnet Title Generator</li>
+        <li>SEO Description & Tags</li>
+        <li>Thumbnail Concept Generator</li>
+        <li>Trend Intelligence Dashboard</li>
+        <li>All Niche Templates Included</li>
+        <li>Priority Customer Support</li>
+        <li>Free Lifetime Updates</li>
+        <li>30-Day Money-Back Guarantee</li>
+      </ul>
+      <a href="https://tubemagic.com/ds#aff=mohamedghoudi06ea" class="btn-cta btn-pulse" style="width:100%;display:block">🚀 Get Instant Access — $97 →</a>
+      <p style="margin-top:14px;font-size:.8rem;color:var(--gray)">🔒 Secure checkout &nbsp;|&nbsp; Instant digital delivery</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Does TubeMagic actually write scripts that sound human?</span><span class="arrow">▼</span></div>
+        <div class="faq-a">Yes! TubeMagic uses advanced AI trained specifically on high-performing YouTube content. Scripts include natural hooks, conversational language, retention triggers, and strategic CTAs.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What niches does TubeMagic work for?</span><span class="arrow">▼</span></div>
+        <div class="faq-a">TubeMagic works for ANY niche: tech, finance, gaming, lifestyle, education, fitness, cooking, travel, faceless channels, and more.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Is there a monthly subscription?</span><span class="arrow">▼</span></div>
+        <div class="faq-a">No! The lifetime access plan is a one-time payment of $97. No hidden fees, no monthly charges. Pay once and use TubeMagic forever.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What if I'm not satisfied?</span><span class="arrow">▼</span></div>
+        <div class="faq-a">Full 30-day money-back guarantee. Contact support and we'll refund every penny. No questions asked.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How fast can I generate a script?</span><span class="arrow">▼</span></div>
+        <div class="faq-a">Most scripts are generated in 10-30 seconds. Many creators generate 5-10 scripts in a single sitting.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>I'm a complete beginner. Will this work for me?</span><span class="arrow">▼</span></div>
+        <div class="faq-a">Absolutely. TubeMagic is designed for ALL levels. It handles the hardest part — script writing — so you can focus on filming and growing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <h2>Your Competitors Are Already Using This.<br><span class="text-accent">Why Aren't You?</span></h2>
+    <p>Every day you wait is another day your competitors gain subscribers, views, and revenue.</p>
+    <a href="https://tubemagic.com/ds#aff=mohamedghoudi06ea" class="btn-cta btn-pulse" style="font-size:1.3rem;padding:20px 56px">🔥 Start Now — Before the Price Goes Up →</a>
+    <p style="margin-top:20px;font-size:.85rem;color:var(--gray)">⏰ Only <strong style="color:var(--red)" id="spotsLeft">37 spots</strong> left at this price &nbsp;|&nbsp; 🔒 30-day guarantee</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p style="margin-bottom:8px">© 2025 TubeMagic. All rights reserved.</p>
+    <p>This site is not part of YouTube or Google LLC. Results vary based on effort and consistency.</p>
+    <p style="margin-top:8px"><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Contact Support</a></p>
+  </div>
+</footer>
+
+<a href="https://tubemagic.com/ds#aff=mohamedghoudi06ea" class="scroll-float" id="scrollFloat">🚀 Get Free Scripts</a>
+
+<script>
+  (function(){
+    let totalSeconds = 2*3600 + 47*60 + 33;
+    function update(){
+      const h = Math.floor(totalSeconds/3600);
+      const m = Math.floor((totalSeconds%3600)/60);
+      const s = totalSeconds%60;
+      document.getElementById('hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+      if(totalSeconds>0) totalSeconds--;
+      else totalSeconds = 2*3600+47*60+33;
+    }
+    update();
+    setInterval(update,1000);
+  })();
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}
+    });
+  },{threshold:0.15});
+  document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+  function toggleFaq(el){
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  }
+
+  const floatBtn = document.getElementById('scrollFloat');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY > 600) floatBtn.classList.add('show');
+    else floatBtn.classList.remove('show');
+  });
+
+  (function(){
+    let count = 847;
+    setInterval(()=>{
+      count += Math.floor(Math.random()*7)-3;
+      if(count<800) count=800;
+      if(count>950) count=950;
+      document.getElementById('viewerCount').textContent = count;
+    },4000);
+  })();
+
+  (function(){
+    let spots = 37;
+    setInterval(()=>{
+      if(spots>5){spots -= Math.floor(Math.random()*2);document.getElementById('spotsLeft').textContent = spots;}
+    },15000);
+  })();
+</script>
+
+</body>
+</html>
